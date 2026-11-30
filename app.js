@@ -138,10 +138,10 @@ function layout() {
   const top = pad + titleH + tabH + 10 * s;
 
   const tabs = [];
-  const tabW = Math.min((W - pad * 2 - 16 * s) / 3, 210 * s);
   const gap = 8 * s;
+  const tabW = Math.min((W - pad * 2 - 16 * s) / 3, 210 * s, (W - 84 - pad - gap * 2) / 3);
   const totalW = tabW * 3 + gap * 2;
-  let x0 = W / 2 - totalW / 2;
+  let x0 = Math.max(84, W / 2 - totalW / 2);
   MODES.forEach((m, i) => {
     tabs.push({ id: m.id, x: x0 + i * (tabW + gap), y: pad + titleH, w: tabW, h: tabH, label: m.label });
   });
@@ -189,7 +189,7 @@ function drawHeader(L) {
   ctx.fillStyle = INK;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const title = 'Kasinot';
-  ctx.fillText(title, L.pad + 2, L.pad + L.titleH / 2);
+  ctx.fillText(title, Math.max(L.pad + 2, 84), L.pad + L.titleH / 2);
 
   // stjärnor
   const starTxt = '★ ' + G.stars;
