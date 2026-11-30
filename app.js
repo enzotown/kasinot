@@ -926,6 +926,43 @@ function talkMode() {
   else say('Dra ett kort!');
 }
 
+/* Pekaren: en tryckning i taget. Träffytorna läggs i G.hits under rita-varvet. */
+function onDown(e) {
+  e.preventDefault();
+  audio();
+  const h = hitTest(e.clientX, e.clientY);
+  if (!h) return;
+  if (G.help) {                      // förklaringen ligger överst
+    if (h.kind === 'helpclose') G.help = false;
+    return;
+  }
+  if (h.kind === 'info') {
+    G.help = true;
+    tone(520, 0.08, 0.08, 'triangle', 660);
+    return;
+  }
+  if (h.kind === 'tab') {
+    if (G.mode !== h.id) {
+      G.mode = h.id;
+      G.result = null;
+      G.cardFlip = 1;
+      G.guess = null;
+      G.guessFresh = false;
+      G.guessResult = null;
+      talkMode();
+    }
+    return;
+  }
+  if (h.kind === 'action') { startAnim(); return; }
+  if (h.kind === 'guess') {           // gissa vad det blir
+    G.guess = h.id;
+    G.guessFresh = true;
+    tone(660, 0.06, 0.07, 'triangle', 780);
+    return;
+  }
+  if (h.kind === 'again') { reset(); talkMode(); return; }
+}
+
 cv.addEventListener('pointerdown', onDown, { passive: false });
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', () => setTimeout(resize, 150));
