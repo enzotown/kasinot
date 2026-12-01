@@ -1004,5 +1004,7 @@ window.__ko = {
 };
 
 resize();
-skolStart();
+/* kotten.js laddas med defer – rapportera först när den finns i sidan */
+if (document.readyState === 'complete') skolStart();
+else window.addEventListener('load', function () { skolStart(); });
 requestAnimationFrame(draw);
